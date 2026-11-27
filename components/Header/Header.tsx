@@ -27,7 +27,7 @@ export default function Header() {
               </Link>
             </li>
             <li className={css.nav_item}>
-              <Link href="/Catalog" className={css.header_nav_link}>
+              <Link href="/catalogPage" className={css.header_nav_link}>
                 Catalog
               </Link>
             </li>

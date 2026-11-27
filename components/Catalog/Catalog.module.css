@@ -1,0 +1,65 @@
+.catalog {
+  width: 1440px;
+  height: 1540px;
+  padding-top: 48px;
+  background-color: #fff;
+}
+
+.catalog_filter--left {
+  border-radius: 20px;
+  padding: 24px;
+  width: 360px;
+  height: 840px;
+  background: #f7f7f7;
+}
+.catalog_location {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catalog_cotentfiltr--left {
+}
+.location_lable {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #6c717b;
+}
+
+.location_input {
+  border-radius: 12px;
+  padding: 18px 218px 18px 48px;
+  width: 312px;
+  height: 56px;
+  background: #fff;
+  outline: none;
+  border: none;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #101828;
+}
+.location_wraper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 2px;
+}
+.location_icon {
+  position: absolute;
+  left: 20px;
+  top: 50px;
+  /* width: 20px;
+  height: 20px; */
+  pointer-events: none;
+}
+
+.catalog_camplist--right {
+  width: 888px;
+  height: 1344px;
+}
