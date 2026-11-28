@@ -1,9 +1,16 @@
 import Catalog from "@/components/Catalog/Catalog";
+import { getCampers } from "@/app/lib/api/api";
+import CamperItem from "@/components/CamperItem/CamperItem";
 
-export default function CatalogPage() {
+// export const instant = false;
+
+export default async function CatalogPage() {
+  const dataCampers = await getCampers();
+
   return (
     <>
-      <Catalog />
+      <CamperItem />
+      {/* <Catalog dataCampers={dataCampers} /> */}
     </>
   );
 }

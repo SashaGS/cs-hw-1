@@ -1,0 +1,34 @@
+export interface CamperListItem {
+  id: string;
+  name: string;
+  price: number;
+  rating: number;
+  location: string;
+  description: string;
+  form: string;
+  length: string;
+  width: string;
+  height: string;
+  tank: string;
+  consumption: string;
+  transmission: string;
+  engine: string;
+  amenities: string[];
+  coverImage: string;
+  totalReviews: number;
+}
+
+export interface CamperListResponse {
+  page: number;
+  perPage: number;
+  total: number;
+  totalPages: number;
+  campers: CamperListItem[];
+}
+
+export interface FilterValues {
+  location: string;
+  camperType: string;
+  engineType: string;
+  transmissionType: string;
+}

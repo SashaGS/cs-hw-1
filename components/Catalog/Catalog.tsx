@@ -4,6 +4,7 @@ import { Formik, Form, Field } from "formik";
 import css from "./Catalog.module.css";
 import Container from "../Container/Container";
 import Image from "next/image";
+import { CamperListResponse } from "../types/campers";
 
 interface FilterValues {
   location: string;
@@ -19,7 +20,13 @@ const initialValues: FilterValues = {
   transmissionType: "",
 };
 
-export default function Catalog() {
+interface PropsCampers {
+  dataCampers: CamperListResponse;
+}
+
+export default function Catalog({ dataCampers }: PropsCampers) {
+  console.log(dataCampers);
+
   const handleSubmit = (values: FilterValues) => {
     // Здесь можно передать values в API-запрос или обновить URL-параметры
     console.log("Выбранные фильтры:", values);
@@ -187,7 +194,7 @@ export default function Catalog() {
               </div>
 
               {/* Кнопки управления */}
-              <div className={css.actions}>
+              <div className={css.filter_actions}>
                 <button type="submit" className={css.search_btn}>
                   Search
                 </button>
