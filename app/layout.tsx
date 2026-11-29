@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { types } from "util";
 import React from "react";
-// import { Props } from "next/script";
+import TanStackProvider from "@/components/TanstackProvider/TanstackProvider";
 import Header from "@/components/Header/Header";
 
 const geistSans = Geist({
@@ -29,8 +29,10 @@ export default function RootLayout({ children }: Props) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        {/* <Header/> */}
-        {children}
+        <TanStackProvider>
+          {/* <Header/> */}
+          {children}
+        </TanStackProvider>
       </body>
     </html>
   );

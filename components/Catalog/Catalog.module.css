@@ -63,6 +63,11 @@
 }
 
 .catalog_camplist--right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
   width: 888px;
   height: 1344px;
 }
@@ -173,4 +178,21 @@
   line-height: 150%;
   letter-spacing: -0.01em;
   color: #101828;
+}
+
+.load_more_btn {
+  align-self: center;
+  margin-top: 40px;
+  border: 1px solid #dadde1;
+  border-radius: 200px;
+  padding: 16px 32px;
+  width: 145px;
+  height: 56px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: #101828;
+  white-space: nowrap;
 }

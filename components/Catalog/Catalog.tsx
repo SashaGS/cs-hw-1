@@ -6,6 +6,8 @@ import Container from "../Container/Container";
 import Image from "next/image";
 import { CamperListResponse } from "../types/campers";
 import CamperList from "../CamperList/CamperList";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { getCampers } from "@/app/lib/api/api";
 
 interface FilterValues {
   location: string;
@@ -25,14 +27,25 @@ interface PropsCampers {
   dataCampers: CamperListResponse;
 }
 
-export default function Catalog({ dataCampers }: PropsCampers) {
-  console.log(dataCampers);
+useInfiniteQuery;
+
+export default function Catalog() {
+  // console.log(dataCampers);
 
   const handleSubmit = (values: FilterValues) => {
     // Здесь можно передать values в API-запрос или обновить URL-параметры
     console.log("Выбранные фильтры:", values);
   };
 
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useInfiniteQuery({
+      queryKey: ["campers"],
+      queryFn: ({ pageParam }) => getCampers(pageParam),
+      initialPageParam: 1,
+      getNextPageParam: lastPage =>
+        lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
+    });
+  const campers = data?.pages.flatMap(page => page.campers) ?? [];
   return (
     <Container className={css.catalog}>
       <div className={css["catalog_filter--left"]}>
@@ -213,7 +226,17 @@ export default function Catalog({ dataCampers }: PropsCampers) {
       </div>
 
       <div className={css["catalog_camplist--right"]}>
-        <CamperList camperlist={dataCampers.campers} />
+        <CamperList camperlist={campers} />
+        {hasNextPage && (
+          <button
+            type="button"
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage}
+            className={css.load_more_btn}
+          >
+            {isFetchingNextPage ? "Loading..." : "Load more"}
+          </button>
+        )}
       </div>
     </Container>
   );

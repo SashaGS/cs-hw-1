@@ -5,8 +5,13 @@ export type ApiError = AxiosError<{ error: string }>;
 
 axios.defaults.baseURL = "https://campers-api.goit.study";
 
-export const getCampers = async () => {
-  const res = await axios.get<CamperListResponse>("/campers");
+export const getCampers = async (page = 1) => {
+  const res = await axios.get<CamperListResponse>("/campers", {
+    params: {
+      page,
+      perPage: 4,
+    },
+  });
   return res.data;
 };
 
