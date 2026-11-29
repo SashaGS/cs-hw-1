@@ -20,9 +20,11 @@ export default function Hero() {
         <h3 className={css.hero_subtitle}>
           You can find everything you want in our catalog
         </h3>
-        <div className={css.hero_button}>
-          <Link href={"/catalogPage"}>Viwe now</Link>
-        </div>
+        {/* <div className={css.hero_button}> */}
+        <Link href={"/catalogPage"} className={css.hero_button}>
+          Viwe now
+        </Link>
+        {/* </div> */}
       </div>
     </div>
 

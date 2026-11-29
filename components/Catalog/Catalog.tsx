@@ -5,6 +5,7 @@ import css from "./Catalog.module.css";
 import Container from "../Container/Container";
 import Image from "next/image";
 import { CamperListResponse } from "../types/campers";
+import CamperList from "../CamperList/CamperList";
 
 interface FilterValues {
   location: string;
@@ -211,7 +212,9 @@ export default function Catalog({ dataCampers }: PropsCampers) {
         </Formik>
       </div>
 
-      <div className={css["catalog_camplist--right"]}>Here catalog</div>
+      <div className={css["catalog_camplist--right"]}>
+        <CamperList camperlist={dataCampers.campers} />
+      </div>
     </Container>
   );
 }

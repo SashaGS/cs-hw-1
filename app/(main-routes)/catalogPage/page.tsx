@@ -9,8 +9,8 @@ export default async function CatalogPage() {
 
   return (
     <>
-      <CamperItem />
-      {/* <Catalog dataCampers={dataCampers} /> */}
+      {/* <CamperItem /> */}
+      <Catalog dataCampers={dataCampers} />
     </>
   );
 }
