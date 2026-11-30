@@ -1,5 +1,7 @@
 // app/notes/[id]/page.tsx
 import { getSingelCamper } from "@/app/lib/api/api";
+import { QueryClient } from "@tanstack/react-query";
+import CamperClient from "./Camper.client";
 
 type Props = {
   params: Promise<{ camperId: string }>;
@@ -7,8 +9,17 @@ type Props = {
 
 export default async function CamperDetails({ params }: Props) {
   const { camperId } = await params;
-  const camper = await getSingelCamper(camperId);
-  console.log("camper id:", camperId);
+  const queryClient = new QueryClient();
 
-  return <div>CamperDetails</div>;
+  // const camper = await getSingelCamper(camperId);
+  // console.log("camper id:", camper);
+  await queryClient.prefetchQuery({
+    queryKey: ["camper", camperId],
+    queryFn: () => getSingelCamper(camperId),
+  });
+  return (
+    <div>
+      <CamperClient />
+    </div>
+  );
 }
