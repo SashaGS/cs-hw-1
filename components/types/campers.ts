@@ -32,3 +32,10 @@ export interface FilterValues {
   engineType: string;
   transmissionType: string;
 }
+
+export interface FiltersResponse {
+  forms: string[];
+  transmissions: string[];
+  engines: string[];
+  [key: string]: string[]; // Разрешает любые будущие категории
+}

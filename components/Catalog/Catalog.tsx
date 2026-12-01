@@ -6,14 +6,16 @@ import Container from "../Container/Container";
 import Image from "next/image";
 import { CamperListResponse } from "../types/campers";
 import CamperList from "../CamperList/CamperList";
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { getCampers } from "@/app/lib/api/api";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { getCampers, getFilters } from "@/app/lib/api/api";
+import { useState } from "react";
 
 interface FilterValues {
   location: string;
   camperType: string;
   engineType: string;
   transmissionType: string;
+  [key: string]: string; // Разрешает любые динамические ключи
 }
 
 const initialValues: FilterValues = {
@@ -27,20 +29,31 @@ interface PropsCampers {
   dataCampers: CamperListResponse;
 }
 
-useInfiniteQuery;
+// useInfiniteQuery;
 
 export default function Catalog() {
   // console.log(dataCampers);
 
+  const [activeFilters, setActiveFilters] = useState<Record<string, string>>(
+    {}
+  );
+
   const handleSubmit = (values: FilterValues) => {
     // Здесь можно передать values в API-запрос или обновить URL-параметры
-    console.log("Выбранные фильтры:", values);
+    setActiveFilters(values);
+    // console.log("Выбранные фильтры:", values);
   };
+
+  // 1. Получаем доступные фильтры с бэкенда
+  const { data: filtersData, isLoading: isFiltersLoading } = useQuery({
+    queryKey: ["camper-filters"],
+    queryFn: getFilters,
+  });
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useInfiniteQuery({
-      queryKey: ["campers"],
-      queryFn: ({ pageParam }) => getCampers(pageParam),
+      queryKey: ["campers", activeFilters],
+      queryFn: ({ pageParam }) => getCampers(pageParam, activeFilters),
       initialPageParam: 1,
       getNextPageParam: lastPage =>
         lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
@@ -80,130 +93,32 @@ export default function Catalog() {
               <div className={css.filters_menu}>
                 <p className={css.filters_title}>Filters</p>
                 <div className={css["filters_category--compare"]}>
-                  {/* Camper form */}
-                  <p className={css.compare_title}>Camper form</p>
-                  <ul className={css.camper_typeList}>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="camperType"
-                          value="alcove"
-                          className={css.radio_input}
-                        />
-                        <span>Alcove</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="camperType"
-                          value="panelVan"
-                          className={css.radio_input}
-                        />
-                        <span>Panel Van</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="camperType"
-                          value="integrated"
-                          className={css.radio_input}
-                        />
-                        <span>Integrated</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="camperType"
-                          value="semiIntegrated"
-                          className={css.radio_input}
-                        />
-                        <span>Semi Integrated</span>
-                      </label>
-                    </li>
-                  </ul>
-
-                  {/* Engine */}
-                  <p className={css.engine_title}>Engine</p>
-                  <ul className={css.engine_typelist}>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="engineType"
-                          value="diesel"
-                          className={css.radio_input}
-                        />
-                        <span>Diesel</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="engineType"
-                          value="petrol"
-                          className={css.radio_input}
-                        />
-                        <span>Petrol</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="engineType"
-                          value="hybrid"
-                          className={css.radio_input}
-                        />
-                        <span>Hybrid</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="engineType"
-                          value="electric"
-                          className={css.radio_input}
-                        />
-                        <span>Electric</span>
-                      </label>
-                    </li>
-                  </ul>
-
-                  {/* Transmission */}
-                  <p className={css.engine_title}>Transmission</p>
-                  <ul className={css.transmission_Typelist}>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="transmissionType"
-                          value="automatic"
-                          className={css.radio_input}
-                        />
-                        <span>Automatic</span>
-                      </label>
-                    </li>
-                    <li className={css.camper_type_item}>
-                      <label className={css.radio_label}>
-                        <Field
-                          type="radio"
-                          name="transmissionType"
-                          value="manual"
-                          className={css.radio_input}
-                        />
-                        <span>Manual</span>
-                      </label>
-                    </li>
-                  </ul>
+                  {filtersData &&
+                    Object.entries(filtersData).map(
+                      ([categoryKey, options]) => (
+                        <div key={categoryKey}>
+                          <p className={css.compare_title}>{categoryKey}</p>
+                          <ul className={css.camper_typeList}>
+                            {options.map(optionValue => (
+                              <li
+                                key={optionValue}
+                                className={css.camper_type_item}
+                              >
+                                <label className={css.radio_label}>
+                                  <Field
+                                    type="radio"
+                                    name={categoryKey}
+                                    value={optionValue}
+                                    className={css.radio_input}
+                                  />
+                                  <span>{optionValue}</span>
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )
+                    )}
                 </div>
               </div>
 

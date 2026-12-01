@@ -1,6 +1,10 @@
 // app/notes/[id]/page.tsx
 import { getSingelCamper } from "@/app/lib/api/api";
-import { QueryClient } from "@tanstack/react-query";
+import {
+  QueryClient,
+  HydrationBoundary,
+  dehydrate,
+} from "@tanstack/react-query";
 import CamperClient from "./Camper.client";
 
 type Props = {
@@ -19,7 +23,9 @@ export default async function CamperDetails({ params }: Props) {
   });
   return (
     <div>
-      <CamperClient />
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <CamperClient />
+      </HydrationBoundary>
     </div>
   );
 }

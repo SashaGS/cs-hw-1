@@ -1,5 +1,9 @@
 import axios, { AxiosError } from "axios";
-import { CamperListResponse, CamperListItem } from "@/components/types/campers";
+import {
+  CamperListResponse,
+  CamperListItem,
+  FiltersResponse,
+} from "@/components/types/campers";
 
 export type ApiError = AxiosError<{ error: string }>;
 
@@ -17,5 +21,10 @@ export const getCampers = async (page = 1) => {
 
 export const getSingelCamper = async (id: string) => {
   const res = await axios.get<CamperListItem>(`/campers/${id}`);
+  return res.data;
+};
+
+export const getFilters = async () => {
+  const res = await axios.get<FiltersResponse>("/campers/filters");
   return res.data;
 };
