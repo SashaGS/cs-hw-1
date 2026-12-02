@@ -69,7 +69,10 @@
   flex-direction: column;
 
   width: 888px;
-  height: 1344px;
+  max-height: 1344px;
+  overflow-y: auto;
+  padding-right: 12px;
+  scroll-behavior: smooth;
 }
 .filters_menu {
   margin-top: 40px;

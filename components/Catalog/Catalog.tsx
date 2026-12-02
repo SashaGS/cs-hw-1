@@ -8,7 +8,7 @@ import { CamperListResponse } from "../types/campers";
 import CamperList from "../CamperList/CamperList";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getCampers, getFilters } from "@/app/lib/api/api";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 interface FilterValues {
   location: string;
@@ -38,10 +38,25 @@ export default function Catalog() {
     {}
   );
 
+  const listContainerRef = useRef<HTMLDivElement>(null);
+
   const handleSubmit = (values: FilterValues) => {
     // Здесь можно передать values в API-запрос или обновить URL-параметры
+    debugger;
     setActiveFilters(values);
     // console.log("Выбранные фильтры:", values);
+  };
+
+  const handleLoadMore = async () => {
+    await fetchNextPage();
+
+    // После рендера новых карточек плавно прокручиваем контейнер вниз
+    setTimeout(() => {
+      listContainerRef.current?.scrollBy({
+        top: 600, // Примерно высота 1.5–2 карточек
+        behavior: "smooth",
+      });
+    }, 100);
   };
 
   // 1. Получаем доступные фильтры с бэкенда
@@ -140,12 +155,12 @@ export default function Catalog() {
         </Formik>
       </div>
 
-      <div className={css["catalog_camplist--right"]}>
+      <div ref={listContainerRef} className={css["catalog_camplist--right"]}>
         <CamperList camperlist={campers} />
         {hasNextPage && (
           <button
             type="button"
-            onClick={() => fetchNextPage()}
+            onClick={handleLoadMore}
             disabled={isFetchingNextPage}
             className={css.load_more_btn}
           >
