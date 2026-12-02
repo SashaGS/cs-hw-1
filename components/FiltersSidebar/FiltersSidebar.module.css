@@ -1,0 +1,147 @@
+.catalog_filter--left {
+  border-radius: 20px;
+  padding: 24px;
+  width: 360px;
+  height: fit-content; /* Панель сама подстроится под высоту контента */
+  background: #f7f7f7;
+  flex-shrink: 0;
+}
+
+.catalog_location {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.location_lable {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #6c717b;
+}
+
+.location_wraper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 2px;
+}
+
+.location_input {
+  border-radius: 12px;
+  padding: 18px 20px 18px 48px; /* Поправил правый padding с 218px на 20px, чтобы длинный город не обрезался */
+  width: 312px;
+  height: 56px;
+  background: #fff;
+  outline: none;
+  border: none;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #101828;
+}
+
+.location_icon {
+  position: absolute;
+  left: 20px;
+  top: 27px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.filters_menu {
+  margin-top: 40px;
+}
+
+.filters_title {
+  margin-bottom: 24px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  color: #475467;
+}
+
+.compare_title {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #6c717b;
+  margin-bottom: 8px;
+}
+
+.camper_typeList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.radio_label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #101828;
+}
+
+.radio_input {
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #475467;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #344054;
+}
+
+.filter_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search_btn {
+  border-radius: 200px;
+  border: none;
+  padding: 16px 60px;
+  width: 312px;
+  height: 56px;
+  background: #829b91;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: #fff;
+  cursor: pointer;
+}
+
+.clear_btn {
+  border: 1px solid #dadde1;
+  border-radius: 200px;
+  padding: 16px 32px;
+  width: 312px;
+  height: 56px;
+  background: transparent;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  color: #101828;
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-.catalog {
+/* .catalog {
   display: flex;
   width: 1440px;
   height: 1540px;
@@ -23,7 +23,7 @@
 /* 
 .catalog_cotentfiltr--left {
 } */
-.location_lable {
+/* .location_lable {
   font-family: "Inter", sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -51,18 +51,18 @@
   width: 100%;
   display: flex;
   gap: 2px;
-}
-.location_icon {
+} */
+/* .location_icon {
   position: absolute;
   left: 20px;
-  top: 27px;
-  /* width: 20px;
+  top: 27px; */
+/* width: 20px;
   height: 20px; */
-  transform: translateY(-50%);
+/* transform: translateY(-50%);
   pointer-events: none;
-}
+} */
 
-.catalog_camplist--right {
+/* .catalog_camplist--right {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -79,11 +79,11 @@
 }
 .filters_title {
   margin-bottom: 24px;
-}
+} */
 
 /* .filters_category--compare {
 } */
-.compare_title {
+/* .compare_title {
   font-family: "Inter", sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -108,11 +108,11 @@
   font-size: 16px;
   line-height: 150%;
   color: #101828;
-}
+} */
 
-.radio_input {
-  /* appearance: none; */
-  margin: 0;
+/* .radio_input { */
+/* appearance: none; */
+/* margin: 0;
   width: 24px;
   height: 24px;
   border: 1.5px solid #475467;
@@ -125,8 +125,8 @@
   flex-shrink: 0;
 
   accent-color: #344054;
-}
-.engine_title {
+} */
+/* .engine_title {
   font-family: "Inter", sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -186,6 +186,46 @@
 .load_more_btn {
   align-self: center;
   margin-top: 40px;
+  border: 1px solid #dadde1;
+  border-radius: 200px;
+  padding: 16px 32px;
+  width: 145px;
+  height: 56px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: #101828;
+  white-space: nowrap;
+}  */
+.catalog {
+  display: flex;
+  width: 1440px;
+  min-height: 100vh; /* Вместо жесткой height: 1540px, чтобы страница не обрезалась */
+  gap: 64px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  background-color: #fff;
+}
+
+.catalog_camplist--right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  width: 888px;
+  max-height: 1344px;
+  overflow-y: auto;
+  padding-right: 12px;
+  scroll-behavior: smooth;
+}
+
+/* Стили вашей кнопки Load more (если они были ниже в файле) */
+.load_more_btn {
+  margin: 40px auto 0;
+  align-self: center;
+  /* margin-top: 40px; */
   border: 1px solid #dadde1;
   border-radius: 200px;
   padding: 16px 32px;
