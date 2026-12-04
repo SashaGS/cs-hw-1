@@ -10,7 +10,7 @@ interface PropsCamp {
 export default function Details({ camper }: PropsCamp) {
   const { gallery } = camper;
   return (
-    <Container>
+    <Container className={css.detail_camper}>
       <div className={css.main_container}>
         <div className={css.image_left}>
           <div className={css.main_image}>
@@ -23,7 +23,13 @@ export default function Details({ camper }: PropsCamp) {
               />
             )}
           </div>
-          <ul className="css.gallery_list"></ul>
+          <ul className={css.gallery_list}>
+            {gallery?.map(item => (
+              <li key={item.id} className={css.gallery_item}>
+                <Image src={item.thumb} alt={camper.name} fill priority />
+              </li>
+            ))}
+          </ul>
         </div>
         <div className={css.info_right}></div>
       </div>

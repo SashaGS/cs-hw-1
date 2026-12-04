@@ -4,10 +4,35 @@
 .info_right {
 }
 
+/* .detail_camper {
+  margin-bottom: 64px;
+} */
+.main_container {
+  margin-top: 64px;
+}
 .main_image {
   position: relative;
   border-radius: 17px;
   width: 638px;
   height: 505px;
   overflow: hidden; /* Обрезает углы картинки по border-radius */
+  margin-bottom: 27px;
+}
+.gallery_list {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+  max-width: 638px; /* Выравниваем по ширине главного фото */
+}
+.gallery_item {
+  position: relative; /* Обязательно для <Image fill /> */
+  width: 136px;
+  height: 144px;
+  flex: 1 1 calc((100% - 48px) / 4); /* 4 равные карточки с отступами по 16px */
+  aspect-ratio: 1 / 1; /* Квадратная форма */
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
 }
