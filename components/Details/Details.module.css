@@ -1,0 +1,13 @@
+.image_left {
+}
+
+.info_right {
+}
+
+.main_image {
+  position: relative;
+  border-radius: 17px;
+  width: 638px;
+  height: 505px;
+  overflow: hidden; /* Обрезает углы картинки по border-radius */
+}

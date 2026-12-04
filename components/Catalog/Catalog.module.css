@@ -221,7 +221,6 @@
   scroll-behavior: smooth;
 }
 
-/* Стили вашей кнопки Load more (если они были ниже в файле) */
 .load_more_btn {
   margin: 40px auto 0;
   align-self: center;

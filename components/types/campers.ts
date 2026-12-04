@@ -14,8 +14,9 @@ export interface CamperListItem {
   transmission: string;
   engine: string;
   amenities: string[];
-  coverImage: string;
+  coverImage?: string;
   totalReviews: number;
+  gallery?: GalleryItem[];
 }
 
 export interface CamperListResponse {
@@ -38,4 +39,12 @@ export interface FiltersResponse {
   transmissions: string[];
   engines: string[];
   [key: string]: string[]; // Разрешает любые будущие категории
+}
+
+export interface GalleryItem {
+  id: string;
+  camperId: string;
+  thumb: string;
+  original: string;
+  order: number;
 }
