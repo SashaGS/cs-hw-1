@@ -8,7 +8,8 @@ interface PropsCamp {
 }
 
 export default function Details({ camper }: PropsCamp) {
-  const { gallery } = camper;
+  const { gallery, amenities } = camper;
+
   return (
     <Container className={css.detail_camper}>
       <div className={css.main_container}>
@@ -58,7 +59,17 @@ export default function Details({ camper }: PropsCamp) {
               <div className={css.detail_price}>€{camper.price}</div>
               <div className={css.description_text}>{camper.description}</div>
             </div>
-            <div className={css.vehicle_detail}></div>
+            <div className={css.vehicle_detail}>
+              <p className={css.vehicle_detail_title}>Vehicle details</p>
+              <ul className={css.vehicle_badges_list}>
+                {amenities?.map(item => (
+                  <li key={item} className={css.vehicle_badges_item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <hr className={css.vehicle_badges_line} />
+            </div>
           </div>
         </div>
       </div>
