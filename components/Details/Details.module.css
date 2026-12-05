@@ -1,38 +1,130 @@
+.main_container {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  margin-top: 64px;
+}
+
 .image_left {
+  width: 638px;
+  flex-shrink: 0;
 }
 
 .info_right {
+  flex: 1;
 }
 
-/* .detail_camper {
-  margin-bottom: 64px;
-} */
-.main_container {
-  margin-top: 64px;
-}
 .main_image {
   position: relative;
   border-radius: 17px;
   width: 638px;
   height: 505px;
-  overflow: hidden; /* Обрезает углы картинки по border-radius */
+  overflow: hidden;
   margin-bottom: 27px;
 }
+
 .gallery_list {
   display: flex;
+  justify-content: space-between; /* Равномерно распределяет 4 карточки на всю ширину 638px */
   gap: 16px;
   list-style: none;
   padding: 0;
-  margin: 16px 0 0 0;
-  max-width: 638px; /* Выравниваем по ширине главного фото */
+  margin: 0;
+  width: 638px;
 }
+
 .gallery_item {
-  position: relative; /* Обязательно для <Image fill /> */
+  position: relative;
   width: 136px;
   height: 144px;
-  flex: 1 1 calc((100% - 48px) / 4); /* 4 равные карточки с отступами по 16px */
-  aspect-ratio: 1 / 1; /* Квадратная форма */
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detail_ifno_right {
+  /* padding: 24px; */
+  border: 1px solid red; /* Временная рамка для отладки */
+  width: 100%;
+}
+.detail_wraper_content {
+  border-radius: 16px;
+  background: #f7f7f7;
+}
+
+.detail_header_rating {
+  padding: 24px;
+  border-radius: 16px;
+  background: #f7f7f7;
+}
+.detail_rew_wraper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.detail_rating_wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail_reviwe {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.detail_rating {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #101828;
+}
+
+.detail_rating p {
+  margin: 0;
+}
+
+.detail_location {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail_location_text {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #101828;
+  margin: 0;
+}
+
+.detail_price {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  color: #101828;
+  margin-bottom: 24px;
+}
+
+.description_text {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #475467;
 }

@@ -31,7 +31,36 @@ export default function Details({ camper }: PropsCamp) {
             ))}
           </ul>
         </div>
-        <div className={css.info_right}></div>
+        <div className={css.detail_ifno_right}>
+          <div className={css.detail_wraper_content}>
+            <div className={css.detail_header_rating}>
+              <h3 className={css.detail_right_title}>{camper.name}</h3>
+              <div className={css.detail_rew_wraper}>
+                <div className={css.detail_rating_wrap}>
+                  <Image src="/star.svg" alt="" width={16} height={16} />
+                  <span className={css.detail_rating}>
+                    {camper.rating} ({camper.totalReviews} Reviews)
+                  </span>
+                </div>
+                <div className={css.detail_location}>
+                  <Image
+                    src="/map.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className={css.detail_map}
+                  />
+                  <span className={css.detail_location_text}>
+                    {camper.location}
+                  </span>
+                </div>
+              </div>
+              <div className={css.detail_price}>€{camper.price}</div>
+              <div className={css.description_text}>{camper.description}</div>
+            </div>
+            <div className={css.vehicle_detail}></div>
+          </div>
+        </div>
       </div>
     </Container>
   );
