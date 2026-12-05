@@ -69,9 +69,39 @@ export default function Details({ camper }: PropsCamp) {
                 ))}
               </ul>
               <hr className={css.vehicle_badges_line} />
+              <ul className={css.vehicle_info_list}>
+                <li className={css.vehicle_info_item}>
+                  <span>Form</span>
+                  <span>{camper.form}</span>
+                </li>
+                <li className={css.vehicle_info_item}>
+                  <span>Length</span>
+                  <span>{camper.length}</span>
+                </li>
+                <li className={css.vehicle_info_item}>
+                  <span>Width</span>
+                  <span>{camper.width}</span>
+                </li>
+                <li className={css.vehicle_info_item}>
+                  <span>Height</span>
+                  <span>{camper.height}</span>
+                </li>
+                <li className={css.vehicle_info_item}>
+                  <span>Tank</span>
+                  <span>{camper.tank}</span>
+                </li>
+                <li className={css.vehicle_info_item}>
+                  <span>Consumption</span>
+                  <span>{camper.consumption}</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
+      </div>
+      <div className={css.vehicle_reviewes_container}>
+        <p className={css.vehicle_reviewes_title}>Reviews</p>
+        <div className={css.review_block_container}></div>
       </div>
     </Container>
   );
