@@ -1,7 +1,11 @@
+"use client";
 import css from "./Details.module.css";
 import Container from "../Container/Container";
 import Image from "next/image";
 import { CamperListItem } from "../types/campers";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getSingleCampersReviws } from "@/app/lib/api/api";
 
 interface PropsCamp {
   camper: CamperListItem;
@@ -9,8 +13,17 @@ interface PropsCamp {
 
 export default function Details({ camper }: PropsCamp) {
   const { gallery, amenities } = camper;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const { data: reviews = [], isLoading } = useQuery({
+    queryKey: ["camper-reviews", camper.id],
+    queryFn: () => getSingleCampersReviws(camper.id),
+    enabled: !!camper.id,
+  });
+  console.log("CAMPER ID:", camper.id, "REVIEWS DATA:", reviews);
 
   return (
+    // console.log(reviews);
     <Container className={css.detail_camper}>
       <div className={css.main_container}>
         <div className={css.image_left}>
@@ -101,7 +114,44 @@ export default function Details({ camper }: PropsCamp) {
       </div>
       <div className={css.vehicle_reviewes_container}>
         <p className={css.vehicle_reviewes_title}>Reviews</p>
-        <div className={css.review_block_container}></div>
+        <div className={css.review_block_container}>
+          <div className={css.review_left_block}>
+            {isLoading ? (
+              <p>Loading reviews...</p>
+            ) : (
+              <ul className={css.reviews_list}>
+                {reviews.map(review => (
+                  <li key={review.id} className={css.review_card}>
+                    <div className={css.wraper_image_review}>
+                      <div className={css.review_image_person}>
+                        {review.reviewer_name[0].toUpperCase()}
+                      </div>
+                      <div className={css.review_person}>
+                        {review.reviewer_name}
+                        <div className={css.reveiw_stars}>
+                          {[1, 2, 3, 4, 5].map(star => (
+                            <Image
+                              key={star}
+                              src={
+                                star <= review.reviewer_rating
+                                  ? "/star.svg"
+                                  : "/gray_star.svg"
+                              }
+                              alt=""
+                              width={16}
+                              height={16}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className={css.review_comment}>{review.comment}</div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       </div>
     </Container>
   );

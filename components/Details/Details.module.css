@@ -203,3 +203,52 @@
   gap: 48px;
   border: red 1px solid;
 }
+.review_left_block {
+  width: calc((100% - 107px) / 2);
+  height: 384px;
+  border: red 1px solid;
+  overflow-y: scroll;
+}
+.reviews_list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* border-radius: 16px;
+  padding: 16px;
+  width: 623px;
+  height: 180px;
+  background: #f7f7f7; */
+}
+
+.review_card {
+  border-radius: 16px;
+  padding: 16px;
+  width: 623px;
+  height: 180px;
+  background: #f7f7f7;
+}
+.wraper_image_review {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  /* justify-content: center; */
+}
+.review_image_person {
+  display: flex;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  color: #829b91;
+  border-radius: 60px;
+  width: 60px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+/* .reveiw_stars {
+  display: flex;
+  flex-direction: column;
+} */

@@ -48,3 +48,11 @@ export interface GalleryItem {
   original: string;
   order: number;
 }
+
+export interface CamperReviews {
+  id: string;
+  camperId: string;
+  reviewer_name: string;
+  reviewer_rating: number;
+  comment: string;
+}
