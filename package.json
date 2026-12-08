@@ -14,7 +14,8 @@
     "formik": "^2.4.9",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@tanstack/react-query-devtools": "^5.108.4",

@@ -6,6 +6,7 @@ import { CamperListItem } from "../types/campers";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getSingleCampersReviws } from "@/app/lib/api/api";
+import BookingForm from "../BookingForm/BookingForm";
 
 interface PropsCamp {
   camper: CamperListItem;
@@ -150,6 +151,9 @@ export default function Details({ camper }: PropsCamp) {
                 ))}
               </ul>
             )}
+          </div>
+          <div className={css.reveiw_form_right}>
+            <BookingForm />
           </div>
         </div>
       </div>
